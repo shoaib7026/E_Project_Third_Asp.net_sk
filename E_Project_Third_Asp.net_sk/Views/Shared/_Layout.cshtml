@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="DJoz Template">
+    <meta name="keywords" content="DJoz, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DJoz | Template</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- sweet alert link  -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="~/Template/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/barfiller.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/nowfont.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/rockville.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="~/Template/css/style.css" type="text/css">
+
+    <link rel="stylesheet" href="~/Template/css/personal.css">
+
+    <!-- Animation link  -->
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header Section Begin -->
+    <header class="header header--normal">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-md-2">
+                    <div class="header__logo">
+                        <a href="./index.html"><img src="~/Template/img/dvdlogo-1.png" alt=""></a>
+                    </div>
+                </div>
+                <div class="col-lg-10 col-md-10">
+                    <div class="header__nav">
+                        <nav class="header__menu mobile-menu">
+                            <ul>
+                                <li class="active"><a href="./index.html">Home</a></li>
+                                <li><a  asp-controller="Home" asp-action="About" >About</a></li>
+
+
+                                <li>
+                                    <a asp-controller="Home" asp-action="Artist"  >Artist</a>
+                                    @* <ul class="dropdown">
+                                        <li><a href="artist.html">Artist</a></li>
+                                        <li><a href="./blog.html">Movies</a></li>
+                                        <li><a href="./blog-details.html">Games</a></li>
+                                    </ul> *@
+                                </li>
+                                <li><a asp-controller="Home" asp-action="Contact" >Contact</a></li>
+                                <!-- <li> <a href="#"><i class="fa fa-user-plus"></i> Register</a> </li>
+                                <li> <a href="#"> Login</a> </li> -->
+
+
+
+
+
+                            </ul>
+                        </nav>
+                        <div class="header_reigters">
+                            <a id="Register-btn" href="./contact.html">Register</a>
+                            <a id="login-btn" href="./contact.html">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="mobile-menu-wrap"></div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+
+
+
+
+    <!-- Footer Section Begin -->
+    <footer class="footer footer--normal spad set-bg" data-setbg=" @Url.Content("~/Template/img/footer-bg.png") ">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer__address">
+                        <ul>
+                            <li>
+                                <i class="fa fa-phone"></i>
+                                <p>Phone</p>
+                                <h6>+92 3123456789</h6>
+                            </li>
+                            <li>
+                                <i class="fa fa-envelope"></i>
+                                <p>Email</p>
+                                <h6>dvdshop@gmail.com</h6>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 offset-lg-1 col-md-6">
+                    <div class="footer__social">
+                        <h2>DVD</h2>
+                        <div class="footer__social__links">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-dribbble"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6">
+                    <div class="footer__newslatter">
+                        <h4>Stay With me</h4>
+                        <form action="#">
+                            <input type="text" placeholder="Email">
+                            <button type="submit"><i class="fa fa-send-o"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+    <!-- Js Plugins -->
+    <script src="~/Template/js/jquery-3.3.1.min.js"></script>
+    <script src="~/Template/js/bootstrap.min.js"></script>
+    <script src="~/Template/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/Template/js/jquery.nicescroll.min.js"></script>
+    <script src="~/Template/js/jquery.barfiller.js"></script>
+    <script src="~/Template/js/jquery.countdown.min.js"></script>
+    <script src="~/Template/js/jquery.slicknav.js"></script>
+    <script src="~/Template/js/owl.carousel.min.js"></script>
+    <script src="~/Template/js/main.js"></script>
+    <script src="~/Template/js/personal.js"></script>
+    <script src="~/Template/js/albums.js"></script>
+
+    <!-- Music Plugin -->
+    <script src="~/Template/js/jquery.jplayer.min.js"></script>
+    <script src="~/Template/js/jplayerInit.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.rawgit.com/hilios/jQuery.countdown/2.2.0/dist/jquery.countdown.min.js"></script>
+
+    <!-- Animation js link  -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+
+
+    </script>
+</body>
+
+</html>

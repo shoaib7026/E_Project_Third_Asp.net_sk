@@ -1,0 +1,365 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<!-- Hero Section Begin -->
+<section class="hero spad set-bg" data-setbg=" @Url.Content("~/Template/img/hero-bg.png") ">
+    <div class="container">
+        <div class="row" data-aos="zoom-in" data-aos-duration="1500">
+            <div class="col-lg-12">
+                <div class="hero__text">
+                    <!-- <h1>New single</h1> -->
+                    <h1>Stream, Download & Shop Your Favorites</h1>
+                    <p>Buy original DVDs and enjoy trailers, music & games online.</p>
+                    <a href="https://www.youtube.com/watch?v=K4DyBUG242c" class="play-btn video-popup"><i class="fa fa-play"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="linear__icon">
+        <i class="fa fa-angle-double-down"></i>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Event Section Begin -->
+<section class="event spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <h2>Featured Categories</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="event__slider owl-carousel">
+
+                <!-- Movies -->
+                <div class="col-lg-4">
+                    <div class="event__item">
+                        <div class="event__item__pic set-bg" data-setbg=" @Url.Content("~/Template/img/movies-dvd.jpg") ">
+                            <div class="tag-date">
+                                <span>Latest Releases</span>
+                            </div>
+                        </div>
+                        <div class="event__item__text">
+                            <h4>Movies</h4>
+                            <p><i class="fa fa-film"></i> Explore the latest Hollywood & Bollywood DVDs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music -->
+                <div class="col-lg-4">
+                    <div class="event__item">
+                        <div class="event__item__pic set-bg" data-setbg=" @Url.Content("~/Template/img/songs-dvd.jpg") ">
+                            <div class="tag-date">
+                                <span>Top Albums</span>
+                            </div>
+                        </div>
+                        <div class="event__item__text">
+                            <h4>Music</h4>
+                            <p><i class="fa fa-music"></i> Discover trending songs & albums </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Games -->
+                <div class="col-lg-4">
+                    <div class="event__item">
+                        <div class="event__item__pic set-bg" data-setbg="@Url.Content("~/Template/img/gaming-dvd.jpg")">
+                            <div class="tag-date">
+                                <span>New Launches</span>
+                            </div>
+                        </div>
+                        <div class="event__item__text">
+                            <h4>Games</h4>
+                            <p><i class="fa fa-gamepad"></i> Browse the newest PC &  console games </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Event Section End -->
+<!-- About Section Begin -->
+<section class="about spad overflow-hidden">
+    <div class="container">
+        <div class="row">
+            <!-- Left Side Image -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                <div class="about__pic">
+                    <img src="~/Template/img/why-choose-us-3.png" alt="Why Choose Us">
+                </div>
+            </div>
+
+            <!-- Right Side Text -->
+            <div class="col-lg-6 " data-aos="fade-left" data-aos-duration="1000">
+                <div class="about__text">
+                    <div class="section-title">
+                        <h2>Why Choose Us</h2>
+
+                    </div>
+                    <p>
+                        From blockbuster movies and trending music albums to the latest games, we bring everything together in one place.
+                        Enjoy free trailers, explore collections, and buy original DVDs without leaving your home.
+                    </p>
+                    <ul>
+                        <li> Latest Movies, Music & Games</li>
+                        <li> Free Previews & Trailers</li>
+                        <li> Easy Online Orders & Secure Payments</li>
+                        <li> Exclusive Discounts & Promotions</li>
+                    </ul>
+                </div>
+                <br>
+                <a href="about.html" class="primary-btn">EXPLORE NOW</a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section End -->
+<!-- Latest Releases & Updates -->
+<section class="carousel-updates" data-aos="fade-up" data-aos-duration="1000" id="latest-releases">
+
+    <div class="container-fluid">
+
+        <div class="col-lg-12">
+            <div class="section-title">
+                <h2>Latest Releases & Updates</h2>
+            </div>
+        </div>
+        <div class="carousel-wrapper">
+            <button class="carousel-arrow left-arrow">❮</button>
+            <div class="carousel-track-container">
+                <ul class="carousel-track">
+                    <li class="carousel-card movie-card">
+                        <div class="card-image-container">
+                            <img src="/img/latest-release-left.jpg" alt="The Dark Knight Poster" />
+                            <span class="rating-badge">⭐ 4.9 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>The Dark Knight</h3>
+                            <p class="card-info">Release Date: 2008</p>
+                            <p class="description">
+
+                                The Caped Crusader takes on the Joker in a fight for Gotham's soul.
+
+                            </p>
+                            <button class="action-button">Watch Trailer</button>
+                        </div>
+                    </li>
+
+                    <li class="carousel-card ">
+                        <div class="card-image-container">
+                            <img src="~/Template/img/money-heist.jfif" alt="Cosmic Echoes Album Cover" />
+                            <span class="rating-badge">⭐ 4.5 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Cosmic Echoes</h3>
+                            <p class="card-info">Artist: Aurora</p>
+                            <p class="description">Album: Starlight Serenade</p>
+                            <button class="action-button">Listen Now</button>
+                        </div>
+                    </li>
+
+                    <li class="carousel-card game-card">
+                        <div class="card-image-container">
+                            <img src="~/Template/img/movie3.jpg" alt="Cyber Siege Game Cover" />
+                            <span class="rating-badge">⭐ 4.9 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Cyber Siege</h3>
+                            <p class="card-info">Platform: PC, PS5</p>
+                            <p class="description">Release Year: 2023</p>
+                            <button class="action-button">Play Game</button>
+                        </div>
+                    </li>
+
+                    <li class="carousel-card movie-card">
+                        <div class="card-image-container">
+                            <img src="~/Template/img/movie4.jpg" alt="Silent Whispers Poster" />
+                            <span class="rating-badge">⭐ 4.7 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Silent Whispers</h3>
+                            <p class="card-info">Release Date: 2024</p>
+                            <p class="description">
+                                A gripping thriller that will keep you guessing until the final scene.
+                            </p>
+                            <button class="action-button">Watch Trailer</button>
+                        </div>
+                    </li>
+
+                    <li class="carousel-card game-card">
+                        <div class="card-image-container">
+                            <img src="~/Template/img/movie6.jpg" alt="Mystic Realms Game Cover" />
+                            <span class="rating-badge">⭐ 4.6 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Mystic Realms</h3>
+                            <p class="card-info">Platform: PC, PS5</p>
+                            <p class="description">Release Year: 2024</p>
+                            <button class="action-button">View Details</button>
+                        </div>
+                    </li>
+
+                    <li class="carousel-card song-card">
+                        <div class="card-image-container">
+                            <img src="~/Template/img/movie5.jpg" alt="Future Funk Album Cover" />
+                            <span class="rating-badge">⭐ 4.3 / 5</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Future Funk</h3>
+                            <p class="card-info">Artist: Neon Pulse</p>
+                            <p class="description">Album: Synthwave City</p>
+                            <button class="action-button">Listen Now</button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <button class="carousel-arrow right-arrow">❯</button>
+        </div>
+        <div class="carousel-pagination"></div>
+    </div>
+</section>
+<!-- Latest Releases & Updates-->
+<!-- Track Section Begin -->
+<section class="trailers-spotlight spad" data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 class="heading-title">Trailers & Spotlight</h2>
+            <p>Watch the latest movie, song and game trailers</p>
+        </div>
+        <div class="row">
+
+            <!-- Left Video Player -->
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <div class="video-player">
+                    <iframe id="mainPlayer" width="100%" height="400"
+                            src="https://www.youtube.com/embed/EXeTwQWrcwY"
+                            title="Default Trailer"
+                            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Right Scrollable Playlist -->
+            <div class="col-lg-5">
+                <div class="playlist">
+
+                    <!-- Trailer Item -->
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/EXeTwQWrcwY')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/EXeTwQWrcwY/mqdefault.jpg"
+                             alt="The Dark Knight" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">The Dark Knight</h5>
+                            <small>Movie · 2008</small>
+                        </div>
+                    </div>
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/EXeTwQWrcwY')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/EXeTwQWrcwY/mqdefault.jpg"
+                             alt="The Dark Knight" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">The Dark Knight</h5>
+                            <small>Movie · 2008</small>
+                        </div>
+                    </div>
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/EXeTwQWrcwY')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/EXeTwQWrcwY/mqdefault.jpg"
+                             alt="The Dark Knight" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">The Dark Knight</h5>
+                            <small>Movie · 2008</small>
+                        </div>
+                    </div>
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/EXeTwQWrcwY')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/EXeTwQWrcwY/mqdefault.jpg"
+                             alt="The Dark Knight" class="me-3 thumb">
+
+                        <div>
+                            <h5 class="mb-1">The Dark Knight</h5>
+                            <small>Movie · 2008</small>
+                        </div>
+                    </div>
+
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/YoHD9XEInc0')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/YoHD9XEInc0/mqdefault.jpg"
+                             alt="Inception" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">Inception</h5>
+                            <small>Movie · 2010</small>
+                        </div>
+                    </div>
+
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/8ugaeA-nMTc')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/8ugaeA-nMTc/mqdefault.jpg"
+                             alt="Cyberpunk 2077" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">Cyberpunk 2077</h5>
+                            <small>Game · 2020</small>
+                        </div>
+                    </div>
+
+                    <div class="trailer-item d-flex align-items-center"
+                         onclick="playTrailer('https://www.youtube.com/embed/ktvTqknDobU')">
+                        <div class="play-icon">▶</div>
+                        <img src="https://img.youtube.com/vi/ktvTqknDobU/mqdefault.jpg"
+                             alt="Imagine Dragons - Radioactive" class="me-3 thumb">
+                        <div>
+                            <h5 class="mb-1">Radioactive</h5>
+                            <small>Song · Imagine Dragons</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Track Section End -->
+<!-- Countdown Section Begin -->
+<section class="countdown spad set-bg" data-setbg=" @Url.Content("~/Template/img/countdown-bg.jpg")">
+    <div class="container text-center">
+        <div class="countdown__text mb-4">
+            <h1 style="color:#fff; font-weight:bold;">Exclusive Discount</h1>
+            <h4 style="color:#fff;">Special offers end in</h4>
+            <p style="color:#ddd;">Grab your favorite movies, songs & games before time runs out!</p>
+        </div>
+
+        <!-- Timer -->
+        <div class="countdown__timer" id="countdown-time"></div>
+
+        <!-- Button -->
+        <div class="buy__tickets mt-4">
+            <a href="#latest-releases" id="buyBtn"
+               class="primary-btn"
+               style="background:#fff; color:#5c00ce; font-weight:bold;">
+                Buy Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Countdown Section End -->

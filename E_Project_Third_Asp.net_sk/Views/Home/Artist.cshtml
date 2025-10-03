@@ -1,0 +1,291 @@
+﻿
+@{
+    ViewData["Title"] = "Artist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- Artists Section -->
+<!-- Artists Section with Filtering -->
+<section class="artists-section py-5" id="artists">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="section-title mb-3">Featured Artists</h1>
+                <p class="section-subtitle">Discover the legendary voices that define South Asian music</p>
+            </div>
+        </div>
+
+        <!-- Enhanced Filter Controls -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="filter-container p-4 rounded-4 bg-white">
+                    <!-- Filter Header -->
+                    <div class="filter-header mb-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-funnel-fill me-2 " id="filtericon"></i>
+                                <h4 class="mb-0 fw-bold">Filter Artists</h4>
+                            </div>
+                            <button class="btn btn-sm " id="clearAllFilters">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Reset All
+                            </button>
+                        </div>
+                        <p class="text-muted mb-0 mt-2">Find your favorite artists by genre, country, or name</p>
+                    </div>
+
+                    <!-- Search and Filters -->
+                    <div class="row g-3 align-items-end">
+                        <!-- Search Bar -->
+                        <div class="col-lg-5 col-md-12">
+                            <label class="form-label fw-semibold text-dark mb-2">
+                                <i class="bi bi-search me-1" id="filtericon"></i>Search Artists
+                            </label>
+                            <div class="search-box position-relative">
+                                <i class="bi bi-search position-absolute"></i>
+                                <input type="text" id="searchInput" class="form-control form-control-lg ps-4" placeholder="Type artist name.">
+                                <button class="btn btn-link position-absolute search-clear" type="button">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Genre Filter -->
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold text-dark mb-2">
+                                <i class="bi bi-music-note-list me-1" id="filtericon"></i>Genre
+                            </label>
+                            <div class="position-relative">
+                                <select id="genreFilter" class="form-select form-select-lg">
+                                    <option value="">All Genres</option>
+                                    <option value="pop" data-color="#5c00ce">Pop</option>
+                                    <option value="rock" data-color="#dc3545">Rock</option>
+                                    <option value="qawwali" data-color="#20c997">Qawwali/Sufi</option>
+                                    <option value="classical" data-color="#fd7e14">Classical</option>
+                                    <option value="folk" data-color="#6f42c1">Folk</option>
+                                    <option value="playback" data-color="#0dcaf0">Playback</option>
+                                </select>
+                                <!-- <i class="bi bi-chevron-down position-absolute select-arrow"></i> -->
+                            </div>
+                        </div>
+
+                        <!-- Country Filter -->
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold text-dark mb-2">
+                                <i class="bi bi-globe me-1" id="filtericon"></i>Country
+                            </label>
+                            <div class="position-relative">
+                                <select id="countryFilter" class="form-select form-select-lg">
+                                    <option value="">All Countries</option>
+                                    <option value="pakistan" data-flag="🇵🇰">Pakistan</option>
+                                    <option value="india" data-flag="🇮🇳">India</option>
+                                    <option value="usa" data-flag="🇺🇸">USA</option>
+                                    <option value="uk" data-flag="🇬🇧">UK</option>
+                                    <option value="korea" data-flag="🇰🇷">Korea</option>
+                                    <option value="canada" data-flag="🇨🇦">Canada</option>
+                                </select>
+                                <!-- <i class="bi bi-chevron-down position-absolute select-arrow"></i> -->
+                            </div>
+                        </div>
+
+                        <!-- Filter Button (Mobile) -->
+                        <div class="col-lg-1 col-md-12 d-lg-none">
+                            <button class="btn btn-primary btn-lg w-100" id="applyFilters">
+                                <i class="bi bi-funnel me-1"></i>Filter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Filters Display -->
+                    <div class="active-filters mt-4" id="activeFilters">
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <span class="text-muted small fw-semibold">Active filters:</span>
+                            <!-- Active filters will appear here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Filter Chips -->
+                    <!-- <div class="quick-filters mt-4">
+                      <label class="form-label fw-semibold text-dark mb-2">Quick Filters:</label>
+                      <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sm quick-filter-chip" data-filter="popular">
+                          <i class="bi bi-fire me-1"></i>Most Popular
+                        </button>
+                        <button class="btn btn-sm quick-filter-chip" data-filter="latest">
+                          <i class="bi bi-star me-1"></i>Latest
+                        </button>
+                        <button class="btn btn-sm quick-filter-chip" data-filter="pakistani">
+                          <i class="bi bi-flag me-1"></i>Pakistani Artists
+                        </button>
+                        <button class="btn btn-sm quick-filter-chip" data-filter="sufi">
+                          <i class="bi bi-heart me-1"></i>Sufi Music
+                        </button>
+                      </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <!-- Results Count -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div id="resultsCount" class="text-muted">Showing all artists</div>
+            </div>
+        </div>
+
+        <!-- Artist Cards -->
+        <div class="row g-4" id="artistsContainer">
+            <!-- Artist 1 -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="pop" data-country="pakistan">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSr56e1bxG_jBugtpSTYySjcUNoQscfckgjarkH76i6KQsixXXktSZVxRqaeItdRizL4lEXoIYdWZykQNjhfuw66GjeP0Dr2KONyU70B9TI"
+                             class="artist-image" alt="Atif Aslam">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Atif Aslam</h5>
+
+                        <p class="card-text">Pop & Rock sensation known for his soulful voice and hit tracks in both Bollywood and Pakistani cinema.</p>
+                        <a  asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist 2 -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="pop" data-country="pakistan">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRaPENOQG_KEQe2fIhLLKAmf5VVyPDcooJyWzJLY380R9lhrc16OwavSShITqffDSAZshuxWttq7t71J1cLOA48H9UzD6M_DWgOICt1MuNZ"
+                             class="artist-image" alt="Ali Zafar">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Ali Zafar</h5>
+
+                        <p class="card-text">Multi-talented artist, singer, and actor with versatile music style across multiple languages and genres.</p>
+                        <a asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist 3 -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="qawwali" data-country="pakistan">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSX6v-_XbCfaOSiY6GClRn8OmWYTFMvvDgHuL1L_1zX8c0WlaoRnf_AV1aJr5F2AhYA9y1RAQNaRIbVWCU3IOZB2d7u5fdWbBPQ9wJsl3pb1Q"
+                             class="artist-image" alt="Rahat Fateh Ali Khan">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Rahat Fateh Ali Khan</h5>
+
+                        <p class="card-text">Sufi & Qawwali maestro carrying forward the legendary musical heritage of his family with soulful renditions.</p>
+                        <a asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist 4 -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="qawwali" data-country="pakistan">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRxwK25Qjh7XbJnZF-bzBy9EcP9-wBrHx1Kno81TWKs2Uw8aU4aA4QN-Y4gQekmXerdZHSxmPHiTvg6eUCE6mDnxGKvkzW9AE2rEWWechEq"
+                             class="artist-image" alt="Abida Parveen">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Abida Parveen</h5>
+
+                        <p class="card-text">Queen of Sufi music with powerful vocals and spiritual depth that transcends cultural boundaries.</p>
+                        <a asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist 5 -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="qawwali" data-country="pakistan">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTtwDwzL7VAl63uwGa6_e9tRbjwrxZwfDL_qMCRRFxUDBHUNIfRi_CpGn4wNVdvE8MO2B7WjtijrVTSSFKBLCJv0s1LC2w5JBJWyBnvcqRV"
+                             class="artist-image" alt="Nusrat Fateh Ali Khan">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Nusrat Fateh Ali Khan</h5>
+
+                        <p class="card-text">Legendary Qawwali icon whose voice transcended borders and generations with spiritual intensity.</p>
+                        <a asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artist 6 - Example with different genre/country -->
+            <div class="col-md-4 col-lg-3 mb-4" data-genre="playback" data-country="india">
+                <div class="artist-card card border-0 h-100">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                             class="artist-image" alt="Arijit Singh">
+                        <div class="card-overlay">
+                            <div class="overlay-content">
+                                <i class="bi bi-play-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Arijit Singh</h5>
+                        <!-- <div class="artist-meta mb-2">
+                          <span class="badge bg-primary me-1">Playback</span>
+                          <span class="badge bg-secondary">India</span>
+                        </div> -->
+                        <p class="card-text">Indian playback singer known for his soulful voice and numerous hit songs in Bollywood films.</p>
+                        <a asp-controller="Home" asp-action="Albums" class="btn-view-albums">
+                            View Albums <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div class="row d-none" id="noResults">
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-search display-1 text-muted"></i>
+                <h3 class="mt-3 text-muted">No artists found</h3>
+                <p class="text-muted">Try adjusting your filters or search terms</p>
+                <button class="btn btn-primary mt-3" id="resetFilters">Reset All Filters</button>
+            </div>
+        </div>
+    </div>
+</section>
+

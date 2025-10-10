@@ -3,11 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="DJoz Template">
+    <meta name="description" content="Dvd Shop">
     <meta name="keywords" content="DJoz, unica, creative, html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>DJoz | Template</title>
+    <title>Dvd Shop</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
                     <div class="header__nav">
                         <nav class="header__menu mobile-menu">
                             <ul>
-                                <li class="active"><a href="./index.html">Home</a></li>
+                                <li class="active"><a asp-controller="home" asp-action="index"  >Home</a></li>
                                 <li><a  asp-controller="Home" asp-action="About" >About</a></li>
 
 
@@ -68,16 +68,18 @@
                                 <!-- <li> <a href="#"><i class="fa fa-user-plus"></i> Register</a> </li>
                                 <li> <a href="#"> Login</a> </li> -->
 
+                                <li> <partial name="_LoginPartial" /> </li>
 
 
 
 
                             </ul>
                         </nav>
-                        <div class="header_reigters">
+                        @* <div class="header_reigters">
                             <a id="Register-btn" href="./contact.html">Register</a>
                             <a id="login-btn" href="./contact.html">Login</a>
-                        </div>
+
+                        </div> *@
                     </div>
                 </div>
             </div>
@@ -168,6 +170,7 @@
 
 
     </script>
+    @await RenderSectionAsync("Scripts" , required:  false) 
 </body>
 
 </html>
